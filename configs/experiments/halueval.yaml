@@ -1,0 +1,15 @@
+dataset_name: halueval
+input_path: data/halueval.json
+record_aggregator: max
+scoring:
+  top_k_trace: 10
+  semantic_embedding_source: output
+  normalize_semantic_embeddings: true
+baselines:
+  - maxprob
+  - entropy
+  - margin
+  - vanilla_rcv
+  - semantic_rcv
+  - selfcheckgpt
+  - semantic_entropy

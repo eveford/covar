@@ -1,0 +1,10 @@
+model_name: microsoft/phi-4
+tokenizer_name: microsoft/phi-4
+semantic_embedding_source: output
+normalize_semantic_embeddings: true
+top_k_trace: 10
+default_sampling:
+  max_new_tokens: 96
+  temperature: 0.0
+  top_p: 1.0
+  do_sample: false

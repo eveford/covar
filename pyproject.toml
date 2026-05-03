@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "covar"
+version = "0.1.0"
+description = "Semantic-RCV / HRS research prototype for white-box LLM hallucination detection."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+  {name = "OpenAI Codex"}
+]
+dependencies = [
+  "numpy>=1.26",
+  "scikit-learn>=1.4",
+  "transformers>=4.45",
+  "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+viz = [
+  "matplotlib>=3.8",
+]
+spacy = [
+  "spacy>=3.7",
+]
+dev = [
+  "pytest>=8.0",
+]
+
+[project.scripts]
+covar = "covar.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-ra"
